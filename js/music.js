@@ -22,18 +22,23 @@ App.initMusic = () => {
     button.title = playing ? 'Tắt nhạc' : 'Bật nhạc';
     button.setAttribute('aria-label', button.title);
   };
-  const play = () => audio.play().then(() => { playing = everPlayed = true; hideHint(); paint(); }).catch(() => { playing = false; paint(); });
-  const pause = () => { audio.pause(); playing = false; paint(); };
+  /* Trạng thái nút lấy từ chính thẻ audio (sự kiện play/pause), không đoán theo lời hứa của play():
+     trên điện thoại một lần chạm gọi play() nhiều lần, lần bị chặn báo về sau cùng từng làm nút
+     tưởng nhạc tắt trong khi nhạc vẫn phát → bấm nút không tắt được. */
+  const sync = () => { playing = !audio.paused; if (playing) { everPlayed = true; hideHint(); } paint(); };
+  for (const ev of ['play', 'playing', 'pause']) audio.addEventListener(ev, sync);
+  const play = () => { const p = audio.play(); p?.catch?.(sync); };
+  const pause = () => audio.pause();
   paint();
 
-  host.addEventListener('click', () => { userChose = true; hideHint(); playing ? pause() : play(); });
+  button.addEventListener('click', (e) => { e.stopPropagation(); userChose = true; hideHint(); audio.paused ? play() : pause(); });
 
   /* ---------- Tự phát ---------- */
   const auto = (e) => {
-    if (userChose || everPlayed || !m.autoPlay || host.contains(e?.target)) return;
+    if (userChose || everPlayed || !m.autoPlay || !audio.paused || host.contains(e?.target)) return;
     play();
   };
-  for (const ev of ['click', 'touchstart', 'touchend', 'keydown', 'pointerdown']) addEventListener(ev, auto, { passive: true });
+  for (const ev of ['click', 'touchend', 'keydown', 'pointerup']) addEventListener(ev, auto, { passive: true }); // iOS chỉ cho phát nhạc ở lúc nhả tay
   App.on('opened', () => { auto(); scheduleHint(); });
 
   /* Điện thoại: vuốt cuộn KHÔNG được tính là "chạm" nên trình duyệt chặn nhạc.

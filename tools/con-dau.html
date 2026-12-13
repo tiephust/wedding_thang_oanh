@@ -11,9 +11,9 @@ input{width:3em;font:inherit;text-align:center;padding:6px}button{font:inherit;p
 </style>
 </head>
 <body>
-<b>Con dấu sáp.</b> Chữ 1 <input id="a" value="T" maxlength="1"> Chữ 2 <input id="b" value="A" maxlength="1">
-Màu sáp <input id="c" type="color" value="#8c1226"> <button id="go">Vẽ lại</button> <button id="dl">Tải ảnh</button>
-<p>Tải về rồi chép đè vào <code>assets/theme/seal.webp</code>. Nhớ đổi cả <code>monogram</code> trong config.js.</p>
+<b>Con dấu sáp.</b> Chữ 1 <input id="a" value="T" maxlength="1"> Chữ 2 <input id="b" value="O" maxlength="1">
+Màu sáp <input id="c" type="color" value="#cfab72"> Màu chữ <input id="d" type="color" value="#efdcb4"> <button id="go">Vẽ lại</button> <button id="dl">Tải ảnh</button>
+<p>Tải về rồi chép đè vào <code>assets/canva/seal.png</code> (config.js → assets.seal). Nhớ đổi cả <code>monogram</code> trong config.js.</p>
 <canvas id="cv" width="640" height="640"></canvas>
 <script>
 const N = 640, el = (i) => document.getElementById(i);
@@ -54,7 +54,7 @@ async function draw() {
     h += 1.1 * Math.sin(x * .021 + Math.sin(y * .017) * 2) + .8 * Math.sin(y * .03 + x * .011);
     H[y * N + x] = h;
   }
-  const hex = el('c').value, base = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), base = rgb(el('c').value), ink = rgb(el('d').value);
   const out = el('cv').getContext('2d'), img = out.createImageData(N, N);
   const norm = (v) => { const l = Math.hypot(...v); return v.map((c) => c / l); };
   const l1 = norm([-.55, -.7, .62]), l2 = norm([.7, .5, .5]);
@@ -69,7 +69,7 @@ async function draw() {
     const shade = .34 + .82 * dif - .12 * (1 - smooth(.6, .78, d)) * (1 - k);
     for (let c = 0; c < 3; c++) {
       const wax = base[c] * shade + sp * .8;
-      const silver = [.93, .92, .93][c] * (.42 + .68 * dif) + sp * .55;
+      const silver = ink[c] * (.42 + .68 * dif) + sp * .55;
       img.data[i * 4 + c] = 255 * Math.min(1, wax * (1 - k * .88) + silver * k * .88);
     }
     img.data[i * 4 + 3] = 255 * (1 - smooth(.985, 1.005, d));

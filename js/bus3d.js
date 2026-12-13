@@ -51,13 +51,13 @@
     });
 
     /* ---------- Nền: thảm hồng nhạt + bóng xe ---------- */
-    const floor = mesh(new T.CircleGeometry(6, 48), new T.MeshBasicMaterial({ map: radial('rgba(240,200,204,.55)', 'rgba(240,200,204,0)'), transparent: true, depthWrite: false }));
+    const floor = mesh(new T.CircleGeometry(6, 48), new T.MeshBasicMaterial({ map: radial('rgba(235,215,185,.55)', 'rgba(235,215,185,0)'), transparent: true, depthWrite: false }));
     floor.rotation.x = -Math.PI / 2; floor.scale.set(1.2, 0.6, 1); floor.material.opacity = 0.35; scene.add(floor);
 
     /* ---------- Chiếc xe ---------- */
     const bus = new T.Group(), body = new T.Group();
     bus.add(body); scene.add(bus);
-    const shadow = mesh(new T.PlaneGeometry(5.4, 2.4), new T.MeshBasicMaterial({ map: radial('rgba(67,6,15,.42)', 'rgba(67,6,15,0)'), transparent: true, depthWrite: false }), 0, 0.01, 0);
+    const shadow = mesh(new T.PlaneGeometry(5.4, 2.4), new T.MeshBasicMaterial({ map: radial('rgba(74,48,32,.42)', 'rgba(74,48,32,0)'), transparent: true, depthWrite: false }), 0, 0.01, 0);
     shadow.rotation.x = -Math.PI / 2; bus.add(shadow);
 
     const red = new T.MeshPhysicalMaterial({ color: 0xa3162d, roughness: 0.32, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.12 });
@@ -145,20 +145,20 @@
       mapUrl = App.busMap ? App.busMap(b) : '';
       flagMat.map?.dispose();
       flagMat.map = tex(512, 256, (g, w, h) => {
-        g.fillStyle = '#fffaf8'; g.fillRect(0, 0, w, h);
-        g.strokeStyle = '#8c1226'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20);
+        g.fillStyle = '#fffcf6'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = '#7a5235'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20);
         g.strokeStyle = '#d9a9ab'; g.lineWidth = 2; g.strokeRect(26, 26, w - 52, h - 52);
-        g.fillStyle = '#8c1226'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = '#7a5235'; g.textAlign = 'center'; g.textBaseline = 'middle';
         const fit = (text, size, weight, y) => { let k = size; do { g.font = `${weight} ${k}px lora, Georgia, serif`; k -= 2; } while (g.measureText(text).width > w - 70 && k > 14); g.fillText(text, w / 2, y); };
         if (t || p) {
           if (t) fit(t, 76, '700', p ? 96 : 128);
-          if (p) { g.fillStyle = '#6d0a1a'; fit(p, 54, '600', t ? 178 : 128); }
+          if (p) { g.fillStyle = '#5b3b24'; fit(p, 54, '600', t ? 178 : 128); }
         } else fit('Đi ăn cưới thôi!', 56, '700', 128);
       });
       flagMat.needsUpdate = true;
     }
     names.material.map = tex(1024, 144, (g, w, h) => {
-      g.fillStyle = '#fbeae6'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '400 92px pinyon, cursive';
+      g.fillStyle = '#fbf3e6'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '400 92px pinyon, cursive';
       g.fillText(`${window.CONFIG.groom} ♥ ${window.CONFIG.bride}`, w / 2, h / 2 + 6);
     });
 
@@ -359,7 +359,7 @@
 
     Promise.race([document.fonts?.load('92px pinyon'), new Promise((r) => setTimeout(r, 1200))]).then(() => {
       names.material.map = tex(1024, 144, (g, w, h) => {
-        g.fillStyle = '#fbeae6'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '400 92px pinyon, cursive';
+        g.fillStyle = '#fbf3e6'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '400 92px pinyon, cursive';
         g.fillText(`${window.CONFIG.groom} ♥ ${window.CONFIG.bride}`, w / 2, h / 2 + 6);
       });
       names.material.needsUpdate = true;

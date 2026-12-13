@@ -23,7 +23,7 @@ App.initToss = () => {
     g.addColorStop(0, a); g.addColorStop(1, b);
     x.fillStyle = g;
     x.beginPath(); x.moveTo(0, 40); x.bezierCurveTo(-36, 20, -30, -26, 0, -40); x.bezierCurveTo(30, -26, 36, 20, 0, 40); x.fill();
-    x.strokeStyle = 'rgba(90,4,20,.22)'; x.lineWidth = 2;
+    x.strokeStyle = 'rgba(90,62,40,.22)'; x.lineWidth = 2;
     x.beginPath(); x.moveTo(0, 32); x.quadraticCurveTo(5, 0, 0, -28); x.stroke();
   });
   const bloom = (n, a, b, heart) => sprite((x) => {
@@ -31,7 +31,7 @@ App.initToss = () => {
       x.save(); x.rotate((i / n) * TAU);
       const g = x.createLinearGradient(0, 0, 0, -44);
       g.addColorStop(0, a); g.addColorStop(1, b);
-      x.fillStyle = g; x.strokeStyle = 'rgba(90,4,20,.18)'; x.lineWidth = 1.5;
+      x.fillStyle = g; x.strokeStyle = 'rgba(90,62,40,.18)'; x.lineWidth = 1.5;
       x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(-25, -12, -20, -42, 0, -44); x.bezierCurveTo(20, -42, 25, -12, 0, 0); x.fill(); x.stroke();
       x.restore();
     }
@@ -40,8 +40,8 @@ App.initToss = () => {
     x.fillStyle = 'rgba(255,255,255,.75)';
     for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(Math.cos((i / 6) * TAU) * 11, Math.sin((i / 6) * TAU) * 11, 1.8, 0, TAU); x.fill(); }
   });
-  const petals = [petal('#e0566a', '#a50f26'), petal('#f7c9cc', '#e58a96'), petal('#ffffff', '#f1dcdc'), petal('#c2122c', '#74091a')];
-  const blooms = [bloom(5, '#c2122c', '#f0a0a8', '#f6d9a8'), bloom(6, '#f3c3c8', '#ffffff', '#c2122c'), bloom(5, '#8c1226', '#d84a5e', '#fff0e2')];
+  const petals = [petal('#ffffff', '#ead9bc'), petal('#f8f0e2', '#d6bb8e'), petal('#ffffff', '#efe6d4'), petal('#c9a27a', '#8f6440')];
+  const blooms = [bloom(5, '#ffffff', '#f1e6d2', '#f6eed8'), bloom(6, '#f8f0e2', '#ffffff', '#c09a62'), bloom(5, '#a87a4f', '#e8d6bc', '#fff8ea')];
 
   let list = [], raf = 0, last = 0, D = 1, W = 0, H = 0;
   const size = () => {

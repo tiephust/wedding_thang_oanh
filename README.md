@@ -1,4 +1,4 @@
-# Thiệp cưới Quang Thắng & Ngọc Ánh
+# Thiệp cưới Quang Thắng & Kim Oanh
 
 HTML/CSS/JS thuần, không cần cài thư viện hay build.
 
@@ -21,7 +21,7 @@ Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên cửa), `?mo=chim|ca
 | Chữ, ngày giờ, địa chỉ, ảnh, nhạc, bật/tắt và tốc độ hiệu ứng | `config.js` |
 | Thứ tự, bố cục, kiểu hiện của từng phần | `js/render.js` |
 | Bố cục theo bộ ảnh, bo góc ảnh (`--photo-radius`) | `css/layout.css` |
-| Màu, hoa, vé sự kiện, lịch, lì xì, kiểu hiện ảnh | `css/identity.css` |
+| Màu, hoa, vé sự kiện, lịch, lì xì, kiểu hiện ảnh | `css/identity.css`, `css/canva.css` (tông kem – nâu sepia – xanh linh lan theo Canva) |
 | Màn mở thiệp | `css/opening.css`, `js/opening.js`, `js/intro3d.js` |
 | Con dấu T&A | mở `tools/con-dau.html`, tải ảnh, chép đè `assets/theme/seal.webp`; đổi `monogram` trong `config.js` |
 | Nhạc nền | `assets/audio/canon.mp3` (dựng bằng `tools/nhac-canon.py`), đổi ở `music.src` trong `config.js` |

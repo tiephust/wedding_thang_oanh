@@ -31,12 +31,41 @@
       </div>
     </section>`;
 
+  /* Hoạ tiết Canva (config.art): chữ lồng, linh lan, chim hạc, trống đồng */
+  const A = C.art || {};
+  const img = (src, cls, alt = '') => src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" ${alt ? '' : 'aria-hidden="true" '}loading="lazy" draggable="false">` : '';
+  const mapQ = (addr) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
+
+  /* Mặt ngoài thiệp (trang 1 Canva): cột ngày · chữ lồng + lời ngỏ · tên hai bạn + dòng mời khách.
+     Đôi hạc bay vào gặp nhau trên nền trống đồng. */
+  const cover = () => {
+    if (!C.cover) return '';
+    const [y, m, d] = (C.countdown.eve || C.countdown.date).split('-');
+    const guest = q.get('khach') || '';
+    return `
+    <section class="card-section cover-section" aria-label="Mặt ngoài thiệp">
+      ${App.drum ? App.drum('cv-bigdrum') : ''}${App.drum('cv-drum cv-drum-tr')}${App.drum('cv-drum cv-drum-bl')}${img(A.wave, 'cv-wave')}
+      ${reveal('from-left', 200, 2600, 'cv-crane cv-crane-l', img(A.cranes?.[1], ''))}
+      ${reveal('from-right', 200, 2600, 'cv-crane cv-crane-r', img(A.cranes?.[3], ''))}
+      <div class="cv-inner">
+        ${reveal('fade-up', 0, 1800, 'cv-date', `<span>${d}</span><span>${m}</span><span>${y.slice(2)}</span>`)}
+        ${reveal('soft-scale', 120, 1900, 'cv-mono', img(A.mono, 'cv-mono-img', 'Chữ lồng ' + C.monogram.join(' & ')))}
+        ${reveal('fade-up', 220, 1700, 'cv-quote', `<p>“${esc(C.cover.quote)}”</p>`)}
+        ${reveal('soft-scale', 0, 1500, 'cv-divider', img(A.divider, ''))}
+        ${reveal('fade-up', 0, 1800, 'cv-names', `<b>${esc(C.groom)}</b><i>&amp;</i><b>${esc(C.bride)}</b>`)}
+        ${reveal('fade-up', 120, 1700, 'cv-invite', `<div>${esc(C.cover.invite)}</div>
+          <div class="cv-guest${guest ? '' : ' empty'}" data-fit='{"min":0.4,"gutter":0}'>${esc(guest)}</div>`)}
+      </div>
+    </section>`;
+  };
+
   const countdown = () => `
     <section class="card-section countdown-section card-countdown">
       ${App.flora('canhDao', 'fl-top')}${App.flora('chumTulip', 'fl-bottom')}
       <div class="card-countdown-inner">
-        ${reveal('soft-scale', 0, 1750, 'logo', `
-          <svg class="mono-logo" viewBox="0 0 300 190" role="img" aria-label="${esc(C.monogram.join(' & '))}">
+        ${reveal('soft-scale', 0, 1750, 'logo', A.mono
+          ? img(A.mono, 'mono-logo mono-plain', 'Chữ lồng ' + C.monogram.join(' & '))
+          : `<svg class="mono-logo" viewBox="0 0 300 190" role="img" aria-label="${esc(C.monogram.join(' & '))}">
             <text x="98" y="122" class="ml a">${esc(C.monogram[0])}</text><text x="206" y="136" class="ml b">${esc(C.monogram[1])}</text>
           </svg>`)}
         ${reveal('fade-up', 90, 1650, '', `<h3 class="pre-line">${esc(C.countdown.heading)}</h3>`)}
@@ -50,12 +79,12 @@
         ${reveal('rotate-right', 120, 2000, 'envelope-wrap', `
           <div class="envelope-photo">
             <div class="env-flora">${App.flora('bo')}</div>
-            <svg class="env-back" viewBox="0 0 600 900" aria-hidden="true"><path d="M14,500 L262,214 Q300,180 338,214 L586,500 Z" fill="#f6f3f1" stroke="#ddd6d2"/><path d="M42,500 L270,236 Q300,208 330,236 L558,500 Z" fill="#7a0d1f"/><rect x="14" y="498" width="572" height="376" rx="8" fill="#640818"/></svg>
+            <svg class="env-back" viewBox="0 0 600 900" aria-hidden="true"><path d="M14,500 L262,214 Q300,180 338,214 L586,500 Z" fill="#faf4e9" stroke="#e3d3bb"/><path d="M42,500 L270,236 Q300,208 330,236 L558,500 Z" fill="#b8915c"/><rect x="14" y="498" width="572" height="376" rx="8" fill="#9a7346"/></svg>
             <div class="env-liner">${App.flora('bong')}${App.flora('bong')}${App.flora('bong')}</div>
             <div class="envelope-picture picture-one">${photo(C.countdown.envelopeImages[0], 'Khoảnh khắc của cặp đôi')}</div>
             <div class="envelope-picture picture-two">${photo(C.countdown.envelopeImages[1], 'Khoảnh khắc của cặp đôi')}</div>
             <div class="env-pocket">${App.envelope.pocket(572, 376)}</div>
-            <img class="env-seal" src="assets/theme/seal.webp" alt="Con dấu ${esc(C.monogram.join(' & '))}">
+            <img class="env-seal${A.seal ? ' seal-to' : ''}" src="${esc(A.seal || 'assets/theme/seal.webp')}" alt="Con dấu ${esc(C.monogram.join(' & '))}">
           </div>`)}
       </div>
     </section>`;
@@ -72,13 +101,14 @@
       ${f.father ? `<div class="fam-title">Ông</div><div data-fit-item class="parent-name">${esc(f.father)}</div>` : ''}
       ${f.mother ? `<div class="fam-title">Bà</div><div data-fit-item class="parent-name">${esc(f.mother)}</div>` : ''}
       ${f.address ? `<a class="family-address" target="_blank" rel="noreferrer" aria-label="Chỉ đường tới ${esc(f.label)}: ${esc(f.address)}"
-        href="${esc(f.map || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.address))}">
+        href="${esc(f.map || mapQ(f.address))}">
         <span class="pin-hop">${icon('pin', 34)}<i></i></span><span>${esc(f.address)}</span><b class="pin-go">Chỉ đường</b></a>` : ''}
     </div>`);
 
   const eventBlock = (e) => {
     const [venue, ...rest] = (e.location || '').split('\n');
     const [y, m, d] = e.date.split('-');
+    e = { ...e, map: e.map || (e.location ? mapQ(rest.join(' ') || venue) : '') };
     return reveal('flip-up', 0, 1700, `ticket ${e.featured ? 'ticket-main' : ''}`, `
       <div class="ticket-stub">
         <span class="t-week">${App.weekday(e.date)}</span><span class="t-day">${d}</span><span class="t-month">${m}.${y}</span><span class="t-time">${esc(e.time)}</span>
@@ -91,15 +121,20 @@
       </div>`);
   };
 
-  /* Tờ lịch tháng cưới, ngày cưới được khoanh tim */
+  /* Tờ lịch tháng cưới như Canva: "Tháng 1" viết tay, hàng thứ nền xanh rêu,
+     ngày tiệc (countdown.eve) khoanh tim viền, ngày cưới tim đặc */
   const calendar = () => {
     const [y, m, d] = C.countdown.date.split('-').map(Number);
+    const eve = C.countdown.eve ? Number(C.countdown.eve.split('-')[2]) : 0;
     const first = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
-    return `<div class="cal"><div class="cal-head"><span>Tháng</span><b>${String(m).padStart(2, '0')}</b><span>${y}</span></div>
-      <div class="cal-grid">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((x) => `<i>${x}</i>`).join('')}${'<span></span>'.repeat(first)}${Array.from({ length: days }, (_, i) => i + 1 === d
-        ? `<span class="cal-day">${d}<svg viewBox="0 0 48 44" aria-hidden="true"><path pathLength="1" d="M24,40 C8,28 3,20 3,13 C3,6 8,2.5 13,2.5 C18,2.5 22,6 24,11 C26,6 30,2.5 35,2.5 C40,2.5 45,6 45,13 C45,20 40,28 22,41"/></svg></span>`
-        : `<span>${i + 1}</span>`).join('')}</div></div>`;
+    const heart = (n, cls) => `<span class="cal-day ${cls}">${n}<svg viewBox="0 0 48 44" aria-hidden="true"><path pathLength="1" d="M24,40 C8,28 3,20 3,13 C3,6 8,2.5 13,2.5 C18,2.5 22,6 24,11 C26,6 30,2.5 35,2.5 C40,2.5 45,6 45,13 C45,20 40,28 22,41"/></svg></span>`;
+    return `<div class="cal"><div class="cal-head"><span class="cal-script">Tháng ${m}</span><small>${y}</small></div>
+      <div class="cal-grid">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((x) => `<i>${x}</i>`).join('')}${'<span></span>'.repeat(first)}${Array.from({ length: days }, (_, i) =>
+        i + 1 === d ? heart(d, 'cal-main') : i + 1 === eve ? heart(eve, 'cal-eve') : `<span>${i + 1}</span>`).join('')}</div></div>`;
   };
+  /* "Save the Date" viết tay (trang trong Canva) */
+  const saveCard = () => `<div class="std"><div class="std-title"><span>Save</span><small>the</small><span>Date</span></div></div>`;
+
   App.renderEvents = (side) => C.invitation.events[side].map(eventBlock).join('');
 
   const info = () => {
@@ -121,11 +156,12 @@
           <div class="invitation-guest-name" data-fit='{"min":0.35,"gutter":0}'>${esc(q.get('khach') || C.invitation.guest)}</div>
           <div class="pre-line">${esc(C.invitation.message)}</div>`)}
         ${reveal('soft-scale', 120, 1850, '', `
-          <div class="names" data-fit-group='{"min":0.5}'>
-            <div data-fit-item class="name">${esc(C.groom)}</div>
-            <div class="and">&amp;</div>
-            <div data-fit-item class="name">${esc(C.bride)}</div>
+          <div class="names${A.and ? ' names-canva' : ''}" data-fit-group='{"min":0.5}'>
+            <div data-fit-item class="name name-a">${esc(C.groom)}</div>
+            ${A.and ? img(A.and, 'and-img', 'and') : '<div class="and">&amp;</div>'}
+            <div data-fit-item class="name name-b">${esc(C.bride)}</div>
           </div>`)}
+        ${reveal('from-right', 0, 1900, 'std-wrap', saveCard())}
         ${reveal('flip-up', 0, 1900, 'cal-wrap', calendar())}
         ${reveal('soft-scale', 0, 1650, 'side-switch-wrap', `<div class="side-switch" data-on="${order.indexOf(first)}">${order.map((s) =>
           `<button type="button" data-side="${s}" class="${s === first ? 'active' : ''}">${esc(C.family[s].label)}</button>`).join('')}</div>`)}
@@ -257,7 +293,7 @@
     document.title = C.pageTitle;
     App.$('#app').innerHTML = `
       <div class="card-wrapper">
-        ${hero()}${countdown()}${saveDate()}${info()}${couple()}${gallery()}${guestbook()}${rsvp()}${gift()}${footer()}
+        ${hero()}${cover()}${countdown()}${saveDate()}${info()}${couple()}${gallery()}${guestbook()}${rsvp()}${gift()}${footer()}
       </div>`;
   };
 })();

@@ -14,32 +14,32 @@
       <circle cx="${x}" cy="${y}" r="6.2" fill="${pick(SKIN, i)}"/>
       <path d="M${x - 6.4},${y - 0.5} a6.4,6.6 0 0 1 12.8,0 q-2.5,-4.2 -6.4,-3.4 q-3.6,-0.6 -6.4,3.4z" fill="${pick(HAIR, i)}"/>
       <circle cx="${x - 2.2}" cy="${y + 0.6}" r=".9" fill="#2b1d1a"/><circle cx="${x + 2.2}" cy="${y + 0.6}" r=".9" fill="#2b1d1a"/>
-      <path d="M${x - 2},${y + 3} q2,1.8 4,0" stroke="#b5485a" stroke-width=".9" fill="none" stroke-linecap="round"/></g>`;
+      <path d="M${x - 2},${y + 3} q2,1.8 4,0" stroke="#a0774f" stroke-width=".9" fill="none" stroke-linecap="round"/></g>`;
 
   App.busSvg = (filled = SEATS / 2, names = '') => {
     const wins = Array.from({ length: SEATS }, (_, i) => {
       const x = 30 + i * 30;
-      return `<rect x="${x}" y="31" width="25" height="24" rx="4.5" fill="#fff4f1"/>
+      return `<rect x="${x}" y="31" width="25" height="24" rx="4.5" fill="#fbf5ea"/>
         <g clip-path="url(#bw${i})" class="seat${i < filled ? ' on' : ''}">${rider(x + 12.5, 42, i)}</g>
         <clipPath id="bw${i}"><rect x="${x}" y="31" width="25" height="24" rx="4.5"/></clipPath>
         <path d="M${x + 3},${33.5} l5,0 l-6,8z" fill="#fff" opacity=".7"/>`;
     }).join('');
     return `<svg class="bus-svg" viewBox="0 0 264 118" aria-hidden="true">
-      <defs><linearGradient id="bbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b01c35"/><stop offset="1" stop-color="#7a0d1f"/></linearGradient></defs>
-      <ellipse cx="134" cy="108" rx="112" ry="5" fill="#43060f" opacity=".13"/>
+      <defs><linearGradient id="bbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6440"/><stop offset="1" stop-color="#7a5838"/></linearGradient></defs>
+      <ellipse cx="134" cy="108" rx="112" ry="5" fill="#4a3020" opacity=".13"/>
       <g class="cans"><path d="M22,80 L6,96 M22,84 L14,101" stroke="#c9a2a5" stroke-width="1"/>
         <rect x="1" y="94" width="9" height="7" rx="1.5" fill="#d9d3cf"/><rect x="10" y="99" width="9" height="7" rx="1.5" fill="#cfc7c3"/></g>
       <g class="bus-body">
-        <rect x="40" y="9" width="150" height="9" rx="4.5" fill="#f6e6e3"/>
-        <g fill="#e0475f">${[60, 92, 124, 156].map((x) => `<path d="M${x},14 c-2.6,-3.2 -7,-0.4 -4.2,2.8 l4.2,3.6 l4.2,-3.6 c2.8,-3.2 -1.6,-6 -4.2,-2.8z" transform="translate(0 -6)"/>`).join('')}</g>
+        <rect x="40" y="9" width="150" height="9" rx="4.5" fill="#f3eadb"/>
+        <g fill="#b8895c">${[60, 92, 124, 156].map((x) => `<path d="M${x},14 c-2.6,-3.2 -7,-0.4 -4.2,2.8 l4.2,3.6 l4.2,-3.6 c2.8,-3.2 -1.6,-6 -4.2,-2.8z" transform="translate(0 -6)"/>`).join('')}</g>
         <path d="M20,30 q0,-12 14,-12 h176 q18,0 26,14 l12,22 q4,7 4,14 v14 q0,8 -8,8 h-216 q-8,0 -8,-8z" fill="url(#bbody)"/>
-        <path d="M212,26 h3 q14,0 20,12 l9,17 h-32z" fill="#fff4f1"/><path d="M216,29 l5,0 l-6,10z" fill="#fff" opacity=".7"/>
+        <path d="M212,26 h3 q14,0 20,12 l9,17 h-32z" fill="#fbf5ea"/><path d="M216,29 l5,0 l-6,10z" fill="#fff" opacity=".7"/>
         ${wins}
         <rect x="20" y="62" width="228" height="5" fill="#f2cf8a"/>
         <text x="112" y="83" text-anchor="middle" class="bus-name">${names}</text>
-        <rect x="212" y="58" width="22" height="30" rx="3" fill="#6d0a1a" opacity=".55"/>
-        <circle cx="244" cy="75" r="4" fill="#ffd77f"/><rect x="236" y="86" width="14" height="4" rx="2" fill="#5c0413"/>
-        <path d="M232,48 c-6,-5 -10,3 -3,4 c-7,1 -3,9 3,4 c6,5 10,-3 3,-4 c7,-1 3,-9 -3,-4z" fill="#f6e6e3"/><circle cx="232" cy="52" r="2" fill="#e0475f"/>
+        <rect x="212" y="58" width="22" height="30" rx="3" fill="#5b3b24" opacity=".55"/>
+        <circle cx="244" cy="75" r="4" fill="#ffd77f"/><rect x="236" y="86" width="14" height="4" rx="2" fill="#6b4a30"/>
+        <path d="M232,48 c-6,-5 -10,3 -3,4 c-7,1 -3,9 3,4 c6,5 10,-3 3,-4 c7,-1 3,-9 -3,-4z" fill="#f3eadb"/><circle cx="232" cy="52" r="2" fill="#b8895c"/>
       </g>
       ${[66, 200].map((x) => `<g class="wheel" style="transform-origin:${x}px 92px"><circle cx="${x}" cy="92" r="13" fill="#2b0a10"/><circle cx="${x}" cy="92" r="6" fill="#e8d3d0"/>
         <path d="M${x - 6},92 h12 M${x},86 v12" stroke="#8c6e72" stroke-width="1.6"/></g>`).join('')}
@@ -48,18 +48,18 @@
 
   // người đi bộ nhỏ
   const walker = (i) => `<svg class="walker" viewBox="0 0 22 44" aria-hidden="true">
-    <g class="legs"><path class="lg1" d="M9,30 v12" stroke="#43060f" stroke-width="3" stroke-linecap="round"/><path class="lg2" d="M13,30 v12" stroke="#43060f" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="legs"><path class="lg1" d="M9,30 v12" stroke="#4a3020" stroke-width="3" stroke-linecap="round"/><path class="lg2" d="M13,30 v12" stroke="#4a3020" stroke-width="3" stroke-linecap="round"/></g>
     <rect x="5" y="15" width="12" height="17" rx="5" fill="${pick(SHIRT, i + 3)}"/>
     <circle cx="11" cy="9" r="6.5" fill="${pick(SKIN, i)}"/>
     <path d="M4.5,8.5 a6.6,6.8 0 0 1 13,0 q-2.6,-4.2 -6.5,-3.4 q-3.8,-.6 -6.5,3.4z" fill="${pick(HAIR, i)}"/>
-    <circle cx="13" cy="9.5" r=".95" fill="#2b1d1a"/><path d="M11.5,12 q1.6,1.2 3.2,0" stroke="#b5485a" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>`;
+    <circle cx="13" cy="9.5" r=".95" fill="#2b1d1a"/><path d="M11.5,12 q1.6,1.2 3.2,0" stroke="#a0774f" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>`;
 
   // lá cờ xe kéo theo: giờ + nơi xuất phát
   App.busMap = (b) => b?.map || (b?.place ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.place) : '');
   App.busWay = (b) => (App.busMap(b) ? `<a class="bus-way" href="${App.esc(App.busMap(b))}" target="_blank" rel="noopener">${App.icon('pin', 14)} Chỉ đường tới điểm đón</a>` : '');
   App.busFlag = (b) => {
     const t = b?.time || '', p = b?.place || '', url = App.busMap(b), tag = url ? 'a' : 'div';
-    return `<${tag} class="bus-flag"${url ? ` href="${App.esc(url)}" target="_blank" rel="noopener" title="Mở bản đồ"` : ''}><svg class="flag-rope" viewBox="0 0 40 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 Q20,2 40,9" fill="none" stroke="#b98087" stroke-width="1.4"/></svg>
+    return `<${tag} class="bus-flag"${url ? ` href="${App.esc(url)}" target="_blank" rel="noopener" title="Mở bản đồ"` : ''}><svg class="flag-rope" viewBox="0 0 40 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 Q20,2 40,9" fill="none" stroke="#b89a78" stroke-width="1.4"/></svg>
       <div class="flag-cloth">${t || p ? `${t ? `<b>${App.esc(t)}</b>` : ''}${p ? `<span>${App.esc(p)}</span>` : ''}` : '<b>Đi ăn cưới thôi!</b>'}</div></${tag}>`;
   };
 
@@ -136,15 +136,15 @@
       <circle cx="65" cy="73" r="6" fill="#2b1d1a"/><circle cx="95" cy="73" r="6" fill="#2b1d1a"/>
       <circle cx="67" cy="71" r="2.2" fill="#fff"/><circle cx="97" cy="71" r="2.2" fill="#fff"/><circle cx="63.5" cy="75" r="1" fill="#fff"/><circle cx="93.5" cy="75" r="1" fill="#fff"/>
       <path d="M59,79 q6,3 12,0 M89,79 q6,3 12,0" stroke="#9ed4f0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>
-      <ellipse cx="57" cy="86" rx="6" ry="3.4" fill="#f4a1a8" opacity=".55"/><ellipse cx="103" cy="86" rx="6" ry="3.4" fill="#f4a1a8" opacity=".55"/>
+      <ellipse cx="57" cy="86" rx="6" ry="3.4" fill="#d9bf9a" opacity=".55"/><ellipse cx="103" cy="86" rx="6" ry="3.4" fill="#d9bf9a" opacity=".55"/>
       <path d="M72,95 Q80,88 88,95" stroke="#9c3a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       <path class="tear t1" d="M96,81 q-3.5,5.5 0,7.5 q3.5,-2 0,-7.5z" fill="#8fd0f2"/>
       <path class="tear t2" d="M64,81 q-3.5,5.5 0,7.5 q3.5,-2 0,-7.5z" fill="#8fd0f2"/>
     </g>
     <g class="sb-flowers" transform="translate(80 138) rotate(28)">
       <path d="M0,0 L-2,22 M2,0 L3,21 M-3,0 L-7,20" stroke="#7a9a6a" stroke-width="1.6"/>
-      <circle cx="-5" cy="-4" r="5" fill="#fff" stroke="#e7d5d3"/><circle cx="5" cy="-5" r="5" fill="#f2c9c6"/><circle cx="0" cy="-10" r="5" fill="#fff" stroke="#e7d5d3"/><circle cx="1" cy="-3" r="4" fill="#e0475f"/>
-      <path d="M-12,4 q-3,4 -1,8" stroke="#f2c9c6" stroke-width="2" fill="none"/>
+      <circle cx="-5" cy="-4" r="5" fill="#fff" stroke="#e6dccd"/><circle cx="5" cy="-5" r="5" fill="#e8d6bc"/><circle cx="0" cy="-10" r="5" fill="#fff" stroke="#e6dccd"/><circle cx="1" cy="-3" r="4" fill="#b8895c"/>
+      <path d="M-12,4 q-3,4 -1,8" stroke="#e8d6bc" stroke-width="2" fill="none"/>
     </g></svg>`;
 
   App.sadGroom = () => `<svg class="sad-bride sad-groom" viewBox="0 0 160 168" aria-hidden="true">
@@ -152,9 +152,9 @@
     <path d="M67,112 L80,142 L93,112 Z" fill="#fff"/>
     <path d="M67,112 L80,142 L60,126 Z M93,112 L80,142 L100,126 Z" fill="#1d2029"/>
     <circle cx="80" cy="149" r="2" fill="#4a4f5c"/><circle cx="80" cy="156" r="2" fill="#4a4f5c"/>
-    <path d="M80,118 l-10,-5.5 v11z M80,118 l10,-5.5 v11z" fill="#a3162d"/><circle cx="80" cy="118" r="2.6" fill="#7a0d1f"/>
+    <path d="M80,118 l-10,-5.5 v11z M80,118 l10,-5.5 v11z" fill="#8a6040"/><circle cx="80" cy="118" r="2.6" fill="#7a5838"/>
     <g transform="translate(106 130)"><path d="M0,2 l-2,9" stroke="#7a9a6a" stroke-width="1.4"/>
-      <circle cx="-3" cy="0" r="3.4" fill="#fff" stroke="#e7d5d3"/><circle cx="3" cy="-1" r="3.4" fill="#f2c9c6"/><circle cx="0" cy="-1" r="2.4" fill="#e0475f"/></g>
+      <circle cx="-3" cy="0" r="3.4" fill="#fff" stroke="#e6dccd"/><circle cx="3" cy="-1" r="3.4" fill="#e8d6bc"/><circle cx="0" cy="-1" r="2.4" fill="#b8895c"/></g>
     <rect x="73" y="98" width="14" height="16" rx="4" fill="#f4d6c2"/>
     <g class="sb-head">
       <circle cx="45" cy="76" r="6.5" fill="#efc9ad"/><circle cx="115" cy="76" r="6.5" fill="#efc9ad"/>
@@ -165,7 +165,7 @@
       <circle cx="65" cy="73" r="5.4" fill="#2b1d1a"/><circle cx="95" cy="73" r="5.4" fill="#2b1d1a"/>
       <circle cx="66.8" cy="71" r="2" fill="#fff"/><circle cx="96.8" cy="71" r="2" fill="#fff"/>
       <path d="M59,79 q6,3 12,0 M89,79 q6,3 12,0" stroke="#9ed4f0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>
-      <ellipse cx="57" cy="86" rx="5.5" ry="3" fill="#f4a1a8" opacity=".4"/><ellipse cx="103" cy="86" rx="5.5" ry="3" fill="#f4a1a8" opacity=".4"/>
+      <ellipse cx="57" cy="86" rx="5.5" ry="3" fill="#d9bf9a" opacity=".4"/><ellipse cx="103" cy="86" rx="5.5" ry="3" fill="#d9bf9a" opacity=".4"/>
       <path d="M71,96 Q80,88 89,96" stroke="#8c3a44" stroke-width="2.4" fill="none" stroke-linecap="round"/>
       <path class="tear t1" d="M96,81 q-3.5,5.5 0,7.5 q3.5,-2 0,-7.5z" fill="#8fd0f2"/>
       <path class="tear t2" d="M64,81 q-3.5,5.5 0,7.5 q3.5,-2 0,-7.5z" fill="#8fd0f2"/>

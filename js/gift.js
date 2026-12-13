@@ -85,6 +85,6 @@ App.initGift = () => {
 };
 
 /* Hình bao lì xì (dùng cho nút cố định) */
-App.lixi = () => `<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="2" y="2" width="56" height="76" rx="6" fill="#c4122b"/><path d="M2,8 Q2,2 8,2 H52 Q58,2 58,8 V22 Q30,46 2,22 Z" fill="#e0263d"/>
-  <path d="M2,22 Q30,46 58,22" fill="none" stroke="#f4dcd6" stroke-width="1.4" opacity=".85"/><circle cx="30" cy="35" r="10.5" fill="#f6ebe8"/><circle cx="30" cy="35" r="8.6" fill="none" stroke="#c4122b" stroke-width=".8"/>
-  <text x="30" y="39.6" text-anchor="middle" font-size="13" font-weight="700" fill="#c4122b" font-family="serif">囍</text><path d="M14,64 q8,-8 16,0 t16,0" fill="none" stroke="#f4dcd6" stroke-width="1.2" opacity=".6"/></svg>`;
+App.lixi = () => `<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="2" y="2" width="56" height="76" rx="6" fill="#946a43"/><path d="M2,8 Q2,2 8,2 H52 Q58,2 58,8 V22 Q30,46 2,22 Z" fill="#a87a4f"/>
+  <path d="M2,22 Q30,46 58,22" fill="none" stroke="#eedfc9" stroke-width="1.4" opacity=".85"/><circle cx="30" cy="35" r="10.5" fill="#f5eee2"/><circle cx="30" cy="35" r="8.6" fill="none" stroke="#946a43" stroke-width=".8"/>
+  <text x="30" y="39.6" text-anchor="middle" font-size="13" font-weight="700" fill="#946a43" font-family="serif">囍</text><path d="M14,64 q8,-8 16,0 t16,0" fill="none" stroke="#eedfc9" stroke-width="1.2" opacity=".6"/></svg>`;
