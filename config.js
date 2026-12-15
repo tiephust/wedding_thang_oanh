@@ -51,13 +51,13 @@ window.CONFIG = {
     groom: {
       label: 'Nhà trai', father: 'Nguyễn Văn Diện', mother: 'Nguyễn Thị Mến',
       address: 'TDP Việt An - Phường Nhân Hòa - TP. Bắc Ninh',
-      map: '', // '' = tự tìm trên Google Maps theo địa chỉ; dán link Google Maps chính xác vào đây nếu có
+      map: 'https://maps.app.goo.gl/cZAeTrojvyaUqXej6?g_st=iz', // '' = tự tìm trên Google Maps theo địa chỉ; dán link Google Maps chính xác vào đây nếu có
       qr: 'assets/canva/qr-nha-trai.png', // mã QR "Vị trí nhà trai" trong Canva
     },
     bride: {
       label: 'Nhà gái', father: 'Nguyễn Văn Tiệp', mother: 'Nguyễn Thị Liên',
       address: 'TDP Quế Ổ - Phường Chi Lăng - TP. Bắc Ninh',
-      map: '',
+      map: 'https://www.google.com/maps/search/?api=1&query=21.100218359113285,106.13970653712308',
       qr: 'assets/canva/qr-nha-gai.png', // mã QR "Vị trí nhà gái" trong Canva
     },
   },
@@ -77,15 +77,15 @@ window.CONFIG = {
     events: {
       groom: [
         { name: 'Bữa Cơm Thân Mật', date: '2027-01-16', time: '16:00', featured: false,
-          location: 'Tư gia nhà trai\nTDP Việt An - Phường Nhân Hòa - TP. Bắc Ninh', map: '' },
+          location: 'Tư gia nhà trai\nTDP Việt An - Phường Nhân Hòa - TP. Bắc Ninh', map: 'https://maps.app.goo.gl/cZAeTrojvyaUqXej6?g_st=iz' },
         { name: 'Lễ Thành Hôn', date: '2027-01-17', time: '14:00', featured: true,
-          location: 'Tư gia nhà trai\nTDP Việt An - Phường Nhân Hòa - TP. Bắc Ninh', map: '' },
+          location: 'Tư gia nhà trai\nTDP Việt An - Phường Nhân Hòa - TP. Bắc Ninh', map: 'https://maps.app.goo.gl/cZAeTrojvyaUqXej6?g_st=iz' },
       ],
       bride: [
         { name: 'Bữa Cơm Thân Mật', date: '2027-01-16', time: '16:00', featured: false,
-          location: 'Tư gia nhà gái\nTDP Quế Ổ - Phường Chi Lăng - TP. Bắc Ninh', map: '' },
+          location: 'Tư gia nhà gái\nTDP Quế Ổ - Phường Chi Lăng - TP. Bắc Ninh', map: 'https://www.google.com/maps/search/?api=1&query=21.100218359113285,106.13970653712308' },
         { name: 'Lễ Vu Quy', date: '2027-01-17', time: '14:00', featured: true,
-          location: 'Tư gia nhà gái\nTDP Quế Ổ - Phường Chi Lăng - TP. Bắc Ninh', map: '' },
+          location: 'Tư gia nhà gái\nTDP Quế Ổ - Phường Chi Lăng - TP. Bắc Ninh', map: 'https://www.google.com/maps/search/?api=1&query=21.100218359113285,106.13970653712308' },
       ],
     },
   },
